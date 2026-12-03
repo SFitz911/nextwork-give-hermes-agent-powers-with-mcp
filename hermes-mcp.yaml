@@ -1,0 +1,11 @@
+# Hermes Agent MCP config (add under `mcp_servers:` in ~/.hermes/config.yaml, or use `hermes mcp add`).
+mcp_servers:
+  filesystem:
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/project"]   # only this folder is visible
+  github:
+    command: docker
+    args: ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "-e", "GITHUB_READ_ONLY=1",
+           "-e", "GITHUB_TOOLSETS=repos,issues,pull_requests", "ghcr.io/github/github-mcp-server"]
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_PAT}"   # a fine-grained, read-only token from your shell, never committed

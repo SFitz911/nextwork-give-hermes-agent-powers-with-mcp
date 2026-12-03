@@ -1,0 +1,19 @@
+$ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH python mcp_probe.py "$PWD"
+
+16 tools: append_file, copy_file, create_directory, directory_tree, edit_file, get_file_info, list_allowed_directories, list_directory, list_directory_with_sizes, move_file, read_file, read_media_file, read_multiple_files, read_text_file, search_files, write_file
+allowed: Allowed directories:
+/workspace/nextwork-portfolio/learning/ai-agents-mcp/give-hermes-agent-powers-with-mcp
+top level: ['.gitignore', 'README.md', 'docs', 'hermes-mcp.yaml', 'mcp_probe.py']
+mcp_probe.py head: """Talk to the Filesystem MCP server directly (no LLM) to prove the connection and tools work.
+outside sandbox -> denied
+FILESYSTEM MCP OK
+Secure MCP Filesystem Server running on stdio
+Effective allowed directories (from the command line):
+  /workspace/nextwork-portfolio/learning/ai-agents-mcp/give-hermes-agent-powers-with-mcp
+Client does not support MCP Roots, using allowed directories set from server args: [
+  '/workspace/nextwork-portfolio/learning/ai-agents-mcp/give-hermes-agent-powers-with-mcp'
+]
+Effective allowed directories (from the command line):
+  /workspace/nextwork-portfolio/learning/ai-agents-mcp/give-hermes-agent-powers-with-mcp
+
+[exit code 0]
